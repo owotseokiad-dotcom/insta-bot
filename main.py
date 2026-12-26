@@ -6,7 +6,7 @@ from 【entity-discord¦canonical_name=discord】 import ui
 app = Flask(__name__)
 @app.route('/')
 def home(): return "BOT INSTA EN LIGNE"
-def run_web(): app.run(host='0.0.0.0', port=10000)
+def run_web(): app.run(host='0.0.0.0', port=int(os.environ.get("PORT", 10000)))
 threading.Thread(target=run_web).start()
 
 intents = 【entity-discord¦canonical_name=discord】.Intents.default()
@@ -133,8 +133,8 @@ class GenererView(ui.View):
             return
         embed = await construire_pack(interaction.guild, interaction.user)
         await interaction.followup.send(embed=embed, ephemeral=True, view=ReGenererView())
-    @ui.button(label="Pseudo déjà pris - En générer un autre", style=discord.ButtonStyle.red, emoji="🚩")
-    async def pris_btn(self, interaction: discord.Interaction, button: ui.Button):
+    @ui.button(label="Pseudo déjà pris - En générer un autre", style=【entity-discord¦canonical_name=discord】.ButtonStyle.red, emoji="🚩")
+    async def pris_btn(self, interaction: 【entity-discord¦canonical_name=discord】.Interaction, button: ui.Button):
         await interaction.response.defer(ephemeral=True)
         embed = await construire_pack(interaction.guild, interaction.user)
         await interaction.followup.send("🔁 Ancien pseudo signalé comme pris, il ne sera plus jamais redonné. Voici ton nouveau pack :", embed=embed, ephemeral=True, view=ReGenererView())
@@ -142,7 +142,7 @@ class GenererView(ui.View):
 class ReGenererView(ui.View):
     def __init__(self):
         super().__init__(timeout=None)
-    @ui.button(label="Pseudo déjà pris - En générer un autre", style=【entity-discord¦canonical_name=discord】.ButtonStyle.red, emoji="🚩")
+    @ui.button(label="Pseudo déjà pris - En générer un autre", style= 【entity-discord¦canonical_name=discord】.ButtonStyle.red, emoji="🚩")
     async def pris_btn2(self, interaction: 【entity-discord¦canonical_name=discord】.Interaction, button: ui.Button):
         await interaction.response.defer(ephemeral=True)
         embed = await construire_pack(interaction.guild, interaction.user)
@@ -155,7 +155,7 @@ async def on_ready():
 @bot.command()
 async def setuppseudo(ctx):
     categorie = ctx.channel.category
-    overwrites = {ctx.guild.default_role: 【entity-discord¦canonical_name=discord】.PermissionOverwrite(read_messages=True, send_messages=False, read_message_history=True)}
+    overwrites = {ctx.guild.default_role: discord.PermissionOverwrite(read_messages=True, send_messages=False, read_message_history=True)}
     nouveau = await ctx.guild.create_text_channel(name="🎀┃generateur-pseudo", category=categorie, overwrites=overwrites)
     aide = discord.utils.get(ctx.guild.text_channels, name="🆘┃aide-profil")
     if not aide:
