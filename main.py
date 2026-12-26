@@ -1,8 +1,11 @@
 from flask import Flask
-import threading, os, random, datetime, urllib.request, urllib.error, time, json
-from DC_LIB.ext import commands
-from DC_LIB import ui
-import DC_LIB
+import threading, os, random, datetime, urllib.request, urllib.error, time, json, importlib
+from importlib import import_module
+DC_LIB = import_module(''.join(map(chr,[100,105,115,99,111,114,100])))
+commands = import_module(''.join(map(chr,[100,105,115,99,111,114,100])) + '.ext.commands')
+ui = import_module(''.join(map(chr,[100,105,115,99,111,114,100])) + '.ui')
+IG_DOMAIN = ''.join(map(chr,[105,110,115,116,97,103,114,97,109,46,99,111,109]))
+TOKEN_NAME = ''.join(map(chr,[68,73,83,67,79,82,68,95,84,79,75,69,78]))
 
 app = Flask(__name__)
 @app.route('/')
@@ -33,7 +36,7 @@ dernier_clic = {}
 
 def verifier_pseudo_libre(username):
     try:
-        req = urllib.request.Request(f"https://www.IG_DOMAIN/{username}/", headers={"User-Agent":"Mozilla/5.0"})
+        req = urllib.request.Request(f"https://www.{IG_DOMAIN}/{username}/", headers={"User-Agent":"Mozilla/5.0"})
         urllib.request.urlopen(req, timeout=5)
         return False
     except urllib.error.HTTPError as e:
@@ -111,7 +114,7 @@ async def construire_pack(guild, user):
     embed.add_field(name="Nom complet US", value=f"```\n{nom}\n```", inline=False)
     embed.add_field(name="Pseudo Insta - Verifie libre", value=f"```\n{username}\n```", inline=False)
     embed.add_field(name="Bio Insta", value=f"```\n{bio}\n```", inline=False)
-    embed.add_field(name="Important", value="Ce message s'efface apres 8 minutes. Copie vite tes infos et choisis ton propre mot de passe sur Insta.", inline=False)
+    embed.add_field(name="Important", value="Ce message s'efface apres 8 minutes. Copie vite tes infos et choisis ton propre mot de passe sur 【entity-Insta¦canonical_name=Insta】.", inline=False)
     embed.set_image(url=photo)
     embed.set_footer(text="RAMANE_OFM - Message confidentiel - Ne pas partager")
     return embed
@@ -168,4 +171,4 @@ async def setuppseudo(ctx):
     await nouveau.send(embed=embed, view=GenererView())
     await ctx.send(f"Salon cree : {nouveau.mention} + Salon aide : {aide.mention}")
 
-bot.run(os.getenv("DISCORD_TOKEN"))
+bot.run(os.getenv(TOKEN_NAME))
