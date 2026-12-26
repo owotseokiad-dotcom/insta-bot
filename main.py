@@ -60,12 +60,11 @@ async def on_member_join(member):
             "1. Votre Nom + Prenom\n"
             "2. Votre pays\n"
             "3. Avez-vous deja de l'experience ?\n\n"
-            "Un responsable vous contactera tres rapidement apres votre reponse.\n"
-            "Merci pour votre professionnalisme, et encore bienvenue."
+            "Un responsable vous contactera tres rapidement apres votre reponse."
         )
         bienvenue_ch = DC_LIB.utils.get(guild.text_channels, name="bienvenue")
         if bienvenue_ch:
-            await bienvenue_ch.send(f"👋 Bienvenue a {member.mention} dans l'agence ! Ton salon prive a ete cree : {salon_prive.mention}")
+            await bienvenue_ch.send(f"👋 Bienvenue a {member.mention} ! Ton salon prive a ete cree : {salon_prive.mention}")
         role_nouveau = DC_LIB.utils.get(guild.roles, name="Nouveau")
         if role_nouveau:
             await member.add_roles(role_nouveau)
