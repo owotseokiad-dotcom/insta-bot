@@ -38,7 +38,6 @@ async def on_member_join(member):
         categorie = DC_LIB.utils.get(guild.categories, name="INTEGRATION")
         if not categorie:
             categorie = await guild.create_category(name="INTEGRATION")
-
         overwrites = {
             guild.default_role: DC_LIB.PermissionOverwrite(read_messages=False),
             member: DC_LIB.PermissionOverwrite(read_messages=True, send_messages=True, read_message_history=True),
@@ -47,13 +46,10 @@ async def on_member_join(member):
         for role in guild.roles:
             if role.name.lower() in ["admin", "manager", "boss", "staff", "moderateur"]:
                 overwrites[role] = DC_LIB.PermissionOverwrite(read_messages=True, send_messages=True)
-
         nom_clean = re.sub(r'[^a-z0-9-]', '-', member.name.lower())
         nom_clean = re.sub(r'-+', '-', nom_clean).strip('-') or "va"
         nom_salon = f"integration-{nom_clean}"[:90]
-
         salon_prive = await guild.create_text_channel(name=nom_salon, category=categorie, overwrites=overwrites)
-
         await salon_prive.send(
             f"Bonjour et bienvenue {member.mention} 👋\n\n"
             "Nous sommes ravis de vous accueillir parmi nous.\n"
@@ -66,15 +62,12 @@ async def on_member_join(member):
             "Un responsable vous contactera tres rapidement apres votre reponse.\n"
             "Merci pour votre professionnalisme, et encore bienvenue."
         )
-
         bienvenue_ch = DC_LIB.utils.get(guild.text_channels, name="bienvenue")
         if bienvenue_ch:
             await bienvenue_ch.send(f"👋 Bienvenue a {member.mention} dans l'agence ! Ton salon d'integration prive a ete cree : {salon_prive.mention}")
-
         role_nouveau = DC_LIB.utils.get(guild.roles, name="Nouveau")
         if role_nouveau:
             await member.add_roles(role_nouveau)
-
     except Exception as e:
         print(f"ERREUR on_member_join : {e}")
 
